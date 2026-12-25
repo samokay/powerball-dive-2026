@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Powerball • Every draw since 1992</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:#0c1929;color:#fff8e8;font:17px/1.45 system-ui,sans-serif;--lime:#d8ff51;--muted:#b2c5d6;--line:#33475c;--blue:#6be3ef}main,header{width:min(1200px,92%);margin:auto}header,nav,.row,.tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:24px 0;border-bottom:1px solid var(--line)}strong,.cap,nav,button,select{font-weight:750}a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none}a:hover,nav a:hover,.cap{color:var(--lime)}.cap,nav{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}.logo{display:flex;align-items:center;gap:5px;letter-spacing:1px}.logo b,.ball{display:inline-grid;place-items:center;background:#fff8e8;color:#0c1929;border-radius:50%;width:32px;height:32px;font-weight:800}.logo b:last-child,.ball:last-child{background:#ff7766}.hero{display:grid;grid-template-columns:1fr 1.06fr;gap:6%;align-items:center;padding:72px 0}h1,h2{font-family:'Avenir Next Condensed','Arial Narrow',sans-serif;font-weight:900;letter-spacing:-.035em;line-height:.99;margin:18px 0}h1{font-size:clamp(54px,6.6vw,96px)}h2{font-size:clamp(40px,5vw,66px)}em{color:var(--lime);font-style:normal}p{color:var(--muted);max-width:65ch}#bars{margin:24px 0}.band{display:grid;grid-template-columns:87px 1fr 65px;align-items:center;gap:12px;margin:17px 0;font-size:16px;font-variant-numeric:tabular-nums}.band b{text-align:right}.rail{background:#26394c;height:24px;position:relative}.rail div{height:100%;background:var(--blue)}.rail i{position:absolute;top:-5px;height:34px;width:3px;background:var(--lime)}small,figcaption{color:var(--muted);font-size:14px}.section{border-top:1px solid var(--line);padding:40px 0}button,select,input,.download{font:inherit;border:1px solid #52677a;background:#15283c;color:inherit;border-radius:6px;padding:10px 14px;cursor:pointer;max-width:100%}button:hover,.download:hover{border-color:var(--lime);color:var(--lime)}button:disabled{opacity:.35;cursor:default}.download{text-decoration:none;font-size:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:28px 18px;margin-top:24px}figure{margin:0}figure button{padding:0;display:block;width:100%;overflow:hidden;cursor:zoom-in}img{display:block;width:100%;height:auto}figcaption{margin-top:8px;display:flex;justify-content:space-between}dialog{padding:0;background:#0c1929;color:white;border:1px solid #52677a;width:min(96vw,70vh);max-height:98vh}dialog::backdrop{background:#000c}dialog .row{padding:6px;gap:4px}dialog button{font-size:14px;padding:6px 10px}table{width:100%;border-collapse:collapse;margin:20px 0;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:12px 4px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:14px}.ball{margin-right:6px;font-size:15px}input{cursor:text;width:260px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font:15px/1.6 system-ui}summary{cursor:pointer;font-weight:bold}.tools{gap:10px}label{display:grid;gap:5px;font-size:15px;color:var(--muted)}@media(max-width:780px){.hero{grid-template-columns:1fr;padding:36px 0;gap:24px}.band{font-size:14px;grid-template-columns:76px 1fr 52px;gap:6px}nav{font-size:11px}.ball{width:24px;height:24px;font-size:12px;margin-right:2px}td,th{font-size:13px}.fmt{display:none}input{width:100%}header{gap:14px}.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><strong class="logo" aria-label="Powerball"><b>P</b><b>O</b><b>W</b><b>E</b><b>R</b><b>●</b></strong><nav><a href="#charts">Charts</a><a href="#results">Draws</a><a href="#notes">Sources</a></nav></header>
+<main><div class="hero"><div><div class="cap">22 Apr 1992 — 23 Dec 2026</div><h1>3,898 draws.<br>7 formats.<br><em>5 birthdays.</em></h1><p>What if you picked all five white balls using birthdays? In the original game, 85 of 578 draws fit the calendar. In the latest format, only 22 of 1,450 did.</p><p>The pool grew from 45 to 69 white balls. That made it almost ten times rarer for all five to land between 1 and 31.</p></div>
+<div><strong>All five white balls between 1 and 31</strong><div id="bars"></div><small><span style="color:var(--blue)">━</span> Share of draws &nbsp; <em>┃</em> Expected share under each format<br>Scale runs from 0 to 16%. Years mark the first draw of each format.</small></div></div>
+<section class="section" id="charts"><div class="cap">The visual archive</div><div class="row"><h2>Explore the charts</h2><label>Game format<select id="format"><option value="">All seven formats</option></select></label></div>
+<p id="context"></p><div id="gallery" class="grid"></div></section>
+<section class="section" id="results"><div class="row"><h2>Draw archive</h2><button id="csv">Download matching CSV ↓</button></div>
+<div class="tools"><label>Draw date or year<input id="date" placeholder="YYYY-MM-DD or year" maxlength="10"></label><label>White ball<input id="w" type="number" min="1" max="69" placeholder="1–69"></label><label>Red Powerball<input id="r" type="number" min="1" max="45" placeholder="1–45"></label><button id="reset">Clear filters</button></div>
+<p id="status" aria-live="polite"></p><table><thead><tr><th>Draw date</th><th>White balls + red Powerball</th><th class="fmt">White / red pools</th></tr></thead><tbody></tbody></table><div class="row"><button id="back">← Previous</button><span id="page"></span><button id="next">Next →</button></div></section>
+<section id="notes" class="section"><h2>How the draws were checked</h2><p>All 3,898 scheduled dates are present exactly once. The earliest 577 results rely on one archive. Each draw passed the number-range and duplicate checks for its format.</p><details><summary>Sources, dates and calculations</summary><pre>NOTES_HERE</pre></details></section></main>
+<dialog><div class="row"><button id="prev">←</button><a id="save" download>Save PNG ↓</a><button id="forward">→</button><button id="closeBtn">Close ×</button></div><img id="large" alt=""></dialog>
+<script>
+const raw=CSV_HERE, pics=PICS_HERE;
+const $=id=>document.getElementById(id);
+const [header,...records]=raw.trim().split('\n'), draws=records.map(x=>x.split(','));
+const formats=[...new Set(draws.map(a=>a[7]+'/'+a[8]))];
+const titles=['Every draw','White-ball frequencies','Red Powerball frequencies','Most frequent pairs','Repeats from the previous draw','Consecutive numbers','White-ball totals','Odd and even numbers','Longest gaps','The birthday test','Same number in both colors','Jackpot odds',...formats.map(f=>'Draw timeline · '+f.replace('/',' white / ')+' red')];
+const choose5=n=>n*(n-1)*(n-2)*(n-3)*(n-4)/120;
+const matches=(a,f)=>!f||a[7]+'/'+a[8]===f;
+formats.forEach((f,i)=>{
+ const group=draws.filter(a=>matches(a,f)),hits=group.filter(a=>a.slice(1,6).every(v=>+v<=31)).length;
+ const rate=hits/group.length,expected=choose5(31)/choose5(+group[0][7]);
+ $('format').add(new Option(group[0][0].slice(0,4)+' · '+f.replace('/',' white / ')+' red',f));
+ $('bars').insertAdjacentHTML('beforeend','<div class="band" title="'+hits+' of '+group.length+' draws · expected '+(100*expected).toFixed(2)+'%"><span>'+f.replace('/','W / ')+'R</span><div class="rail"><div style="width:'+rate*625+'%"></div><i style="left:'+expected*625+'%"></i></div><b>'+(100*rate).toFixed(1)+'%</b></div>');
+});
+let visible=[],index=0,page=0,filtered=[];
+const modal=document.querySelector('dialog');
+function show(i){
+ index=(i+visible.length)%visible.length;
+ const id=visible[index];
+ $('large').src=pics[id];$('large').alt=titles[id];$('save').href=pics[id];$('save').download=String(id+1).padStart(2,'0')+'-'+titles[id].replaceAll('/','-')+'.png';
+ if(!modal.open)modal.showModal();
+}
+$('prev').onclick=()=>show(index-1);$('forward').onclick=()=>show(index+1);$('closeBtn').onclick=()=>modal.close();
+document.addEventListener('keydown',e=>{if(modal.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowRight'?1:-1))});
+function gallery(){
+ const f=$('format').value,group=draws.filter(a=>matches(a,f));
+ visible=Array.from(titles.keys()).filter(i=>!f||i<12||i===12+formats.indexOf(f));
+ if(f)visible.unshift(visible.pop());
+ $('context').textContent=(f?group[0][0]+' to '+group.at(-1)[0]+' · '+group.length+' draws. The selected timeline comes first. The 12 comparison charts show all formats.':'12 comparisons and 7 timelines. Select any chart to enlarge it or save a PNG.');
+ $('gallery').replaceChildren();
+ visible.forEach((id,i)=>{
+ const fig=document.createElement('figure');
+ fig.innerHTML='<button aria-label="Enlarge '+titles[id]+'"><img loading="lazy" width="1200" height="1500" alt="'+titles[id]+'" src="'+pics[id]+'"></button><figcaption>'+titles[id]+'<span>↗</span></figcaption>';
+ fig.querySelector('button').onclick=()=>show(i);$('gallery').append(fig);
+ });
+ filter();
+}
+function render(){
+ const pages=Math.ceil(filtered.length/20);
+ $('status').textContent=filtered.length.toLocaleString('en-US')+' matching draws · '+($('format').selectedOptions[0].text)+' · newest first';
+ document.querySelector('tbody').innerHTML=filtered.slice(page*20,page*20+20).map(a=>'<tr><td>'+a[0]+'</td><td>'+a.slice(1,7).map(v=>'<span class="ball">'+v+'</span>').join('')+'</td><td class="fmt">'+a[7]+' / '+a[8]+'</td></tr>').join('');
+ $('page').textContent=pages?'Page '+(page+1)+' of '+pages:'No matching draws';
+ $('back').disabled=page===0;$('next').disabled=page+1>=pages;$('csv').disabled=!pages;
+}
+function filter(){
+ page=0;filtered=draws.filter(a=>matches(a,$('format').value)&&a[0].startsWith($('date').value.trim())&&(!$('w').value||a.slice(1,6).includes(String(+$('w').value)))&&(!$('r').value||+a[6]===+$('r').value)).reverse();render()
+}
+$('back').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+$('format').onchange=gallery;
+for(const id of ['date','w','r'])$(id).oninput=filter;
+$('reset').onclick=()=>{for(const id of ['date','w','r','format'])$(id).value='';gallery()};
+$('csv').onclick=()=>{
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([[header,...filtered.map(a=>a.join(','))].join('\r\n')],{type:'text/csv'}));link.download='powerball-draws.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+gallery();
+</script></html>

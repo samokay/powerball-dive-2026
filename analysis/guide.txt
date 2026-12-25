@@ -1,0 +1,18 @@
+Powerball drawing equipment and tests
+Source: https://www.powerball.com/media-center
+Official log: https://cdn.powerball.com/v01/media/powerball-pre-test.pdf
+The included snapshot has 402 pages. It covers August 31, 2005 through December 21, 2026.
+Page 195 shows the last published post-test on March 5, 2016. Page 402 shows four pre-tests and the prize draw for December 21, 2026. The PDF gives results after the fact and provides no time of advance publication.
+
+The log CSV has 13,608 source rows in document order. Each white number column follows extraction order. The machine numbers and ball-set numbers are the identifiers printed in the log. Treat each color as a separate pool. A repeated ID does not establish physical continuity of the hardware. The stage column normalizes labels, including state suffixes on prize draws. Missing Power Play entries are blank. Dates are converted to ISO where possible. Source anomalies are retained and flagged. The date checks include scheduled dates missing from the log. Of 2,503 scheduled dates, 2,490 match on date and all six winning numbers in the independent results file. Schedule and number checks use the historical archive at https://github.com/tbeason/lotterywinners and NY Lottery https://data.ny.gov/d/d6yy-54nr.
+
+The separate early-machines.csv has 1,616 additional rows from October 9, 2002 through May 7, 2005. These are historical reference rows, excluded from the tests. There is a gap of 32 scheduled draws before the August 2005 PDF starts.
+Archived source: https://web.archive.org/web/20050511192402id_/http://www.powerball.com/powerball/testpb.doc
+
+Bias checks
+The analysis starts with the September 30, 2020 switch to Halogen II and solid foam. Of 929 scheduled sessions through the last log date, 892 qualified. Each included session has four pre-tests and a matching official draw, valid ball values, and consistent equipment IDs in the commonly observed ranges (13–16 for machines, 42–47 white sets, 27–32 red sets). Exclusion flags indicate data quality or uncertainty, not evidence of misconduct. Use in_analysis=1 to reproduce the sample.
+Equipment change: https://www.powerball.com/exciting-enhancements-coming-powerball-draw-show
+
+For each color, compare the numbers across machines by shuffling machine IDs within calendar year and ball set. For the ball-set comparison, shuffle set IDs within year and machine. Keep all five outcomes on a date together. For each comparison, sum squared number counts divided by session count across equipment IDs and numbers. This is equivalent to ranking by a Pearson statistic with fixed margins. The p-values include the observed assignment and 9,999 random permutations. The first-white test uses only the first column of each five-white result. Official-only checks use one drawing per session. Larger p-values indicate the observed variation was common under shuffling. All tests were exploratory. Small effects, transient differences and specific machine–set interactions could escape detection.
+
+To reproduce the permutations compile perm.cpp with C++17. Run from the folder containing the work subfolder. Each row of work/matrix.txt lists year, white machine, white set, red machine, red set, then five groups of six balls in order (four tests followed by the prize draw). Output rows follow bias-checks.csv in order, numbered from zero. Random sequences may vary with the standard library.

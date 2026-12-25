@@ -1,0 +1,35 @@
+POWERBALL  /  Main drawings only, by official draw date
+
+3,898 scheduled dates, 3,898 unique results, 0 missing, 0 extra.
+Wednesday and Saturday from April 22, 1992. Mondays added August 23, 2021. Cutoff December 23, 2026.
+All draws contain five different white numbers and one red number within the indicated pools.
+
+1992-04-22 1997-11-01 45 white / 45 red  | 578 draws
+1997-11-05 2002-10-05 49 white / 42 red  | 514 draws
+2002-10-09 2005-08-27 53 white / 42 red  | 302 draws
+2005-08-31 2009-01-03 55 white / 42 red  | 350 draws
+2009-01-07 2012-01-14 59 white / 39 red  | 316 draws
+2012-01-18 2015-10-03 59 white / 35 red  | 388 draws
+2015-10-07 2026-12-23 69 white / 26 red  | 1450 draws
+
+Sources in draws.csv in order of preference
+NY   https://data.ny.gov/d/d6yy-54nr
+TB   https://github.com/tbeason/lotterywinners/blob/main/powerball_all_history.csv
+JT   https://github.com/jt2002/Data-Science-for-Powerball/blob/master/powerball_numbers_since_1992.csv
+
+TB contains 577 early dates without ball values. JT supplies those results.
+JT and TB agree across 2,292 populated shared dates. NY and TB agree across 2,042 shared dates.
+The first 577 results rely on the JT archive, with no second complete comparison for that period.
+Rule history: https://www.lotterymigo.com/learn/history-of-powerball-and-mega-millions.html
+Schedule: https://www.powerball.com/happy-30th-birthday-powerball
+First drawing: https://www.delottery.com/Winning-Numbers/Search-Winners-Printable/1992/4/PowerBall
+
+W and R are the counts of available white and red numbers. Each format begins with its first drawing.
+Expected hits per number = drawings times 5 / white pool, or drawings / red pool.
+For white pool N, jackpot combinations = choose(N,5) times red pool.
+Birthday probability = choose(31,5) / choose(N,5).
+Previous-draw overlap probability = 1 - choose(N-5,5) / choose(N,5).
+Consecutive numbers probability = 1 - choose(N-4,5) / choose(N,5).
+Red matching any white probability = 5 / N.
+Each comparison resets at a format change. Chart 1 compresses adjacent draws to fit the image.
+

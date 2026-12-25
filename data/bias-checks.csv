@@ -1,0 +1,5 @@
+group,all_results_p,official_only_p,first_white_all_results_p
+white_machine,0.8164,0.2629,0.8456
+white_set,0.2443,0.2791,0.8379
+red_machine,0.7896,0.8245,
+red_set,0.7256,0.2813,
